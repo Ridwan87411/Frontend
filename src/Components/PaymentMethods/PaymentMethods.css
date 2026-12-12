@@ -1,0 +1,104 @@
+.payment-methods.payment-reference {
+  min-height: 0;
+  height: auto;
+  padding: clamp(48px, 3vw, 58px) 18px clamp(70px, 9vw, 173px);
+  background: radial-gradient(ellipse at 100% 110%, #1b0d05, transparent 34%), #000;
+}
+
+.payment-reference .payment-methods-content { max-width: 1400px; }
+
+.payment-reference .payment-sparkles {
+  font-size: clamp(12px, 1.1vw, 21px);
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.payment-reference .payment-sparkles span { font-size: 1.45em; }
+
+.payment-reference .payment-kicker {
+  background: #241b17;
+  font-size: clamp(9px, .64vw, 12px);
+}
+
+.payment-methods.payment-reference h2 {
+  font-size: clamp(19px, 1.52vw, 29px);
+}
+
+.payment-methods.payment-reference p {
+  max-width: 78ch;
+  margin: 14px auto 0;
+  font-size: clamp(12px, .73vw, 14px);
+}
+
+.payment-reference .payment-cta {
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  height: auto;
+  min-height: clamp(44px, 2.92vw, 56px);
+  margin-top: clamp(18px, 1.6vw, 31px);
+  padding-inline: clamp(18px, 1.5vw, 29px);
+  font-size: clamp(13px, .83vw, 16px);
+}
+
+.payment-display {
+  position: relative;
+  width: min(100%, 73vw, 1400px);
+  height: clamp(158px, 25.2vw, 484px);
+  margin: -10px auto 0;
+}
+
+.payment-disc {
+  position: absolute;
+  left: 50%;
+  box-sizing: border-box;
+  transform: translateX(-50%);
+  border: 1px solid transparent;
+  border-bottom-color: #ffffff14;
+  border-radius: 50%;
+  background: linear-gradient(180deg, transparent 19%, #14110e 66%, #2d2015);
+}
+
+.payment-disc-outer { inset-block: 8% 2%; width: 100%; }
+.payment-disc-middle { inset-block: 0 28%; width: 80%; }
+.payment-disc-inner { inset-block: 0 55%; width: 60%; }
+
+.payment-marker,
+.payment-logo {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+
+.payment-marker {
+  width: clamp(4px, .55vw, 11px);
+  aspect-ratio: 1;
+  background: #fff;
+}
+
+.payment-logo {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: clamp(31px, 4.17vw, 80px);
+  aspect-ratio: 1;
+  padding: clamp(4px, .58vw, 11px);
+  border: 1px solid #fff;
+  background: radial-gradient(circle, #fff 36%, #dce0e5);
+  box-shadow: 0 0 12px #fff8;
+  color: #154b84;
+  font: 700 clamp(5px, .61vw, 12px)/1 Arial, sans-serif;
+}
+
+.payment-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+@media (max-width: 700px) {
+  .payment-display { width: 100%; margin-top: 4px; }
+  .payment-reference p br { display: none; }
+}

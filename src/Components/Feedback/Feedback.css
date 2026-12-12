@@ -1,0 +1,168 @@
+.feedback.feedback-reference {
+  --slide-width: min(26.5vw, 510px);
+  --slide-gap: clamp(14px, 1.55vw, 30px);
+  padding: clamp(76px, 8.4vw, 162px) 0 clamp(70px, 8vw, 154px);
+  overflow: hidden;
+  background: radial-gradient(ellipse at 0 0, #150d07, transparent 15%), #000;
+}
+
+.feedback.feedback-reference::before { display: none; }
+
+.feedback-reference .feedback-header {
+  padding-inline: 20px;
+  text-align: center;
+}
+
+.feedback-reference .feedback-sparkles {
+  font-size: clamp(12px, 1.3vw, 24px);
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.feedback-reference .feedback-sparkles span { font-size: 1.45em; }
+
+.feedback-reference .feedback-kicker {
+  background: #231b17;
+  font-size: clamp(8px, .65vw, 12px);
+}
+
+.feedback.feedback-reference h2 {
+  margin: .4em 0 .55em;
+  font-size: clamp(21px, 1.52vw, 30px);
+  line-height: 1.35;
+}
+
+.feedback-reference .feedback-intro {
+  max-width: 70ch;
+  margin: 0 auto;
+  font-size: clamp(11px, .73vw, 14px);
+}
+
+.feedback-carousel {
+  margin-top: clamp(28px, 3.15vw, 61px);
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, #0003, #000 23%, #000 77%, #0003);
+}
+
+.feedback-slides {
+  display: flex;
+  gap: var(--slide-gap);
+  width: max-content;
+  margin-left: 50%;
+  transform: translateX(calc((-1 - var(--position)) * (var(--slide-width) + var(--slide-gap)) + var(--slide-gap) / 2));
+  transition: transform 260ms ease;
+}
+
+.feedback-slide { width: var(--slide-width); text-align: left; }
+
+.feedback-bubble {
+  position: relative;
+  box-sizing: border-box;
+  min-height: clamp(156px, 13.4vw, 258px);
+  padding: clamp(18px, 2.05vw, 40px);
+  border: 1px solid transparent;
+  border-radius: clamp(10px, 1vw, 20px);
+  background:
+    linear-gradient(#151515, #000) padding-box,
+    linear-gradient(120deg, #a79b62, #6b4020 60%, #c57623) border-box;
+}
+
+.feedback-bubble::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 4%;
+  width: 8%;
+  height: clamp(9px, 1vw, 19px);
+  background: #262626;
+  clip-path: polygon(0 0, 100% 0, 51% 100%, 41% 100%);
+}
+
+.feedback-reference .feedback-stars {
+  margin-bottom: clamp(10px, 1.1vw, 22px);
+  border-radius: 4px;
+  font-size: clamp(10px, .94vw, 18px);
+  letter-spacing: 1px;
+}
+
+.feedback-bubble p {
+  margin: 0;
+  color: #dedbd8;
+  font: 400 clamp(11px, .74vw, 14px)/1.45 Geist, Inter, Arial, sans-serif;
+}
+
+.feedback-reference .feedback-author {
+  gap: clamp(7px, .65vw, 12px);
+  margin: clamp(15px, 1.6vw, 31px) 0 0 1%;
+}
+
+.feedback-portrait { width: clamp(42px, 3.9vw, 74px); height: auto; }
+.feedback-reference .feedback-author strong { font-size: clamp(11px, .83vw, 16px); }
+.feedback-reference .feedback-author small { margin-top: 5px; font-size: clamp(10px, .74vw, 14px); }
+
+.feedback-scrubber {
+  position: relative;
+  display: grid;
+  align-items: center;
+  width: 73%;
+  max-width: 1400px;
+  height: 24px;
+  margin: clamp(20px, 2.65vw, 51px) auto 0;
+}
+
+.feedback-scrubber::before {
+  content: '';
+  position: absolute;
+  inset: 40% 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #6ceab4, #ff8d44, #fff1af) left / var(--progress) 100% no-repeat, #242424;
+}
+
+.feedback-scrubber input {
+  position: relative;
+  appearance: none;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.feedback-scrubber::after {
+  content: '';
+  position: absolute;
+  inset: 16% calc(100% / 12);
+  background: repeating-linear-gradient(90deg, transparent 0 calc(20% - 1px), #ffffff60 calc(20% - 1px) 20%);
+  pointer-events: none;
+}
+
+.feedback-scrubber input::-webkit-slider-thumb {
+  appearance: none;
+  width: clamp(13px, 1.2vw, 23px);
+  aspect-ratio: 1;
+  border: 2px solid #f98638;
+  border-right-color: #9369fa;
+  border-radius: 50%;
+  background: #070707;
+}
+
+.feedback-scrubber input::-moz-range-thumb {
+  width: clamp(9px, 1vw, 19px);
+  aspect-ratio: 1;
+  border: 2px solid #f98638;
+  border-right-color: #9369fa;
+  border-radius: 50%;
+  background: #070707;
+}
+
+@media (max-width: 700px) {
+  .feedback.feedback-reference { --slide-width: min(78vw, 420px); }
+  .feedback-slides {
+    transform: translateX(calc((-1 - var(--position)) * (var(--slide-width) + var(--slide-gap)) - var(--slide-width) / 2));
+  }
+  .feedback-carousel { mask-image: linear-gradient(90deg, #0004, #000 10%, #000 90%, #0004); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feedback-slides { transition: none; }
+}

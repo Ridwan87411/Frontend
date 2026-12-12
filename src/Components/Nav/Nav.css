@@ -1,0 +1,13 @@
+.site-header .site-nav {
+  width: min(calc(100% - 40px), max(73vw, 720px), 1400px);
+  height: 100%;
+}
+
+.site-header {
+  height: clamp(64px, 4.58vw, 88px);
+  background: #0b0b0b;
+}
+
+@media (max-width: 680px) {
+  .site-header .site-nav { width: calc(100% - 28px); }
+}

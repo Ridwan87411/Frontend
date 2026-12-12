@@ -1,0 +1,111 @@
+.earn.earn-reference {
+  display: grid;
+  align-items: center;
+  min-height: clamp(450px, 35.104vw, 674px);
+  padding: 44px 24px;
+  background: #000;
+}
+
+.earn.earn-reference::before {
+  opacity: 1;
+  mask-image: none;
+  background: url('../../assets/earn-background.png') center top / cover no-repeat;
+}
+
+.earn-reference .earn-content {
+  width: min(100%, 73vw, 1400px);
+  max-width: none;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(28px, 4vw, 76px);
+}
+
+.earn-reference .earn-copy { text-align: left; }
+
+.earn-reference .earn-sparkles {
+  font-size: clamp(13px, 1.26vw, 24px);
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.earn-reference .earn-sparkles span { font-size: 1.45em; }
+
+.earn-reference .earn-kicker {
+  padding: 6px 14px;
+  background: #261d19;
+  font-size: clamp(9px, .73vw, 14px);
+}
+
+.earn.earn-reference h2 {
+  max-width: 34ch;
+  margin: .4em 0 .62em;
+  font-size: clamp(21px, 1.46vw, 28px);
+  line-height: 1.4;
+}
+
+.earn-reference .earn-copy p {
+  max-width: 500px;
+  margin: 0 0 8px;
+  font-size: clamp(13px, .76vw, 15px);
+}
+
+.earn-reference .earn-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: auto;
+  height: auto;
+  min-height: clamp(44px, 2.92vw, 56px);
+  margin-top: clamp(16px, 1.35vw, 26px);
+  padding-inline: clamp(18px, 1.5vw, 29px);
+  font-size: clamp(13px, .83vw, 16px);
+}
+
+.earn-reference .earn-button .earn-lock {
+  position: relative;
+  box-sizing: border-box;
+  width: 11px;
+  height: 9px;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+  background: none;
+}
+
+.earn-lock::before {
+  content: '';
+  position: absolute;
+  inset: -6px 1px auto;
+  height: 5px;
+  border: 1.5px solid currentColor;
+  border-radius: 4px 4px 0 0;
+}
+
+.earn-reference .earn-art {
+  width: min(100%, 557px);
+  min-height: 0;
+  aspect-ratio: 557 / 586;
+  justify-self: end;
+}
+
+.earn-reference .earn-panel {
+  inset: 14% auto auto 12%;
+  width: 75%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 10%;
+  background: linear-gradient(110deg, #df820e, #f77308 43%, #7d2d0a);
+}
+
+.earn-art img { position: absolute; height: auto; }
+.earn-portrait { z-index: 1; left: 14.5%; bottom: 14.7%; width: 59.8%; }
+.earn-network-art { z-index: 2; top: 4%; right: 2%; width: 40%; }
+.earn-controls-art { z-index: 3; bottom: 2%; left: 0; width: 47.4%; }
+
+@media (max-width: 900px) {
+  .earn-reference .earn-content { width: 100%; }
+}
+
+@media (max-width: 650px) {
+  .earn-reference .earn-content { grid-template-columns: minmax(0, 1fr); }
+  .earn-reference .earn-art { width: min(100%, 410px); justify-self: center; }
+}
