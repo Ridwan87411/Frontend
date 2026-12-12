@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import emilyPortrait from '../../assets/feedback-emily.png'
 import zimPortrait from '../../assets/feedback-zim.png'
 import './Feedback.css'
@@ -12,6 +12,19 @@ const lastPosition = 6
 
 export default function Feedback() {
   const [position, setPosition] = useState(2)
+  const touchStart = useRef(null)
+
+  function handleSwipeEnd(event) {
+    const start = touchStart.current
+    touchStart.current = null
+    if (!start) return
+
+    const dx = event.changedTouches[0].clientX - start.clientX
+    const dy = event.changedTouches[0].clientY - start.clientY
+    if (Math.abs(dx) < 44 || Math.abs(dx) <= Math.abs(dy)) return
+
+    setPosition((current) => Math.max(0, Math.min(lastPosition, current - Math.sign(dx))))
+  }
 
   return (
     <section className="feedback feedback-reference" id="feedback" aria-labelledby="feedback-title">
@@ -22,7 +35,12 @@ export default function Feedback() {
         <p className="feedback-intro">Nothing speaks louder than the voices of satisfied customers. At Inforisen, we pride ourselves on the positive impacts we&apos;ve made on our clients.</p>
       </div>
 
-      <div className="feedback-carousel">
+      <div
+        className="feedback-carousel"
+        onTouchStart={(event) => { touchStart.current = event.touches.length === 1 ? event.touches[0] : null }}
+        onTouchEnd={handleSwipeEnd}
+        onTouchCancel={() => { touchStart.current = null }}
+      >
         <div className="feedback-slides" style={{ '--position': position }}>
           {Array.from({ length: lastPosition + 4 }, (_, index) => {
             const { name, role, portrait } = testimonials[(index + 1) % testimonials.length]

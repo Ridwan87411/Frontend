@@ -1,0 +1,130 @@
+html { background: #080808; }
+
+:where(a, button, input):focus-visible {
+  outline: 2px solid #ffd5aa;
+  outline-offset: 4px;
+}
+
+.stats-button, .hero-button, .smm-platform, .place-order-button,
+.most-asked-item button, .footer-social-link {
+  transition: transform 180ms ease, border-color 180ms ease, filter 180ms ease,
+    background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.feedback-carousel { touch-action: pan-y pinch-zoom; }
+
+#root .pay-grid {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  padding: clamp(10px, 2.5vw, 40px);
+}
+
+.pay .pay-tile {
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: clamp(56px, 6vw, 110px);
+  padding: 6px;
+  box-sizing: border-box;
+}
+
+.pay .pay-tile img { max-width: min(100%, 112px); }
+.pay .pay-group h2 { max-width: calc(100% - 24px); margin-left: 12px; }
+.pay .pay-group h2 img { max-width: 100%; }
+
+@media (hover: hover) and (pointer: fine) {
+  :is(.stats-button, .hero-button, .smm-platform, .place-order-button, .footer-social-link):hover {
+    filter: brightness(1.12);
+    transform: translateY(-2px);
+  }
+
+  .most-asked-item:not(.is-open) button:hover { background-color: rgb(255 129 46 / 9%); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  .reveal-in-view { animation: section-card-in 420ms cubic-bezier(.2, .75, .3, 1) both; }
+  .reveal-in-view:nth-child(even) { animation-delay: 45ms; }
+  .most-asked-item.is-open p { animation: panel-copy-in 230ms ease both; }
+  .site-header .nav-links[data-open="true"] { animation: panel-copy-in 190ms ease both; }
+
+  @keyframes section-card-in {
+    from { opacity: .55; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes panel-copy-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+@media (max-width: 1150px) {
+  #root .site-footer,
+  #root .blog,
+  #root .pay { padding-inline: clamp(18px, 4vw, 48px); }
+
+  .footer-column { min-width: 0; overflow-wrap: anywhere; }
+  .footer-social-list { flex-wrap: wrap; }
+  .footer-wordmark img { max-width: 100%; height: auto; }
+}
+
+@media (max-width: 900px) {
+  .best-provider .provider-country h3 { font-size: clamp(14px, 1.7vw, 17px); }
+  .best-provider .provider-country p { font-size: clamp(12px, 1.35vw, 14px); }
+
+  #root .site-footer { min-height: 0; }
+  #root .footer-columns { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #root .blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #root .pay-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  #root .footer-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #root .footer-top { flex-wrap: wrap; grid-template-columns: minmax(0, 1fr); }
+  #root .footer-bottom { flex-wrap: wrap; gap: 12px; }
+  #root .footer-legal { flex-wrap: wrap; white-space: normal; }
+  #root .blog-grid { grid-template-columns: minmax(0, 1fr); max-width: 420px; }
+}
+
+@media (max-width: 560px) {
+  #root .best-provider { min-height: 0; }
+
+  .best-provider .best-provider-timeline {
+    display: grid;
+    gap: 20px;
+    min-height: 0;
+    height: auto;
+  }
+
+  .best-provider .best-provider-line { top: 32px; bottom: 32px; }
+  .best-provider .provider-country { position: relative; top: auto; min-height: 0; }
+  .best-provider .provider-country .provider-country-card {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    min-height: 0;
+    padding: 18px 16px;
+  }
+
+  .best-provider .provider-country .provider-dot { top: 26px; }
+  .best-provider .provider-country .provider-country-card::after { top: 31px; }
+}
+
+@media (max-width: 400px) {
+  #root .pay-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .smm-reference .smm-platform-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 340px) {
+  .site-header .site-nav { gap: 7px; }
+  .site-header .nav-actions { gap: 5px; }
+  .site-header .nav-menu-toggle { min-width: 52px; padding-inline: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stats-button, .hero-button, .smm-platform, .place-order-button,
+  .most-asked-item button, .footer-social-link, .feedback-slides {
+    transition: none;
+  }
+}

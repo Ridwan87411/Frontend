@@ -8,6 +8,48 @@
   background: #0b0b0b;
 }
 
-@media (max-width: 680px) {
-  .site-header .site-nav { width: calc(100% - 28px); }
+.nav-menu-toggle { display: none; }
+
+@media (max-width: 820px) {
+  .site-header { position: relative; z-index: 10; }
+  .site-header .site-nav { width: calc(100% - 32px); gap: 12px; }
+
+  .site-header .nav-links {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: none;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 12px 16px 16px;
+    gap: 4px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-bottom: 1px solid #704019;
+    background: #101010;
+    box-shadow: 0 16px 24px #0009;
+  }
+
+  .site-header .nav-links[data-open="true"] { display: grid; }
+  .site-header .nav-links a:nth-child(n) { display: flex; align-items: center; min-height: 44px; padding-inline: 12px; }
+
+  .nav-menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 58px;
+    min-height: 44px;
+    border: 1px solid #875123;
+    border-radius: 8px;
+    background: #201611;
+    color: #fff;
+    font: 600 14px/1 Geist, Inter, Arial, sans-serif;
+    cursor: pointer;
+  }
+}
+
+@media (max-width: 440px) {
+  .site-header .site-logo { width: auto; font-size: 21px; }
+  .site-header .nav-actions { gap: 8px; }
+  .site-header .theme-toggle { width: 46px; }
+  .site-header .sign-up { display: inline-flex; font-size: 12px; }
 }
